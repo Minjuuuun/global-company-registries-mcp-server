@@ -1,6 +1,6 @@
 {
   "name": "global-company-registries-mcp-server",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Search UK Companies House and public records of dissolved companies in Colorado and Connecticut.",
   "type": "module",
   "main": "index.js",

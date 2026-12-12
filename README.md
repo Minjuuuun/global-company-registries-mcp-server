@@ -101,3 +101,10 @@ Run `npm run test:public` to check each listed Actor against the public, unauthe
 
 ## License
 MIT
+
+## Public references during the pause
+
+These links open public directories or official registers for manual checks. Coverage and dates vary. The status command returns the same links without sending your search to a third party.
+
+- [France company registry](https://annuaire-entreprises.data.gouv.fr/)
+- [US SEC Form D](https://minjuuuun.github.io/us-startup-funding-formd-directory/)

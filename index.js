@@ -163,12 +163,22 @@ const PAUSED = new Set([
   "search_france_companies",
   "search_us_sec_form_d"
 ]);
+const PUBLIC_LINKS = {
+  "search_france_companies": {
+    "name": "France company registry",
+    "url": "https://annuaire-entreprises.data.gouv.fr/"
+  },
+  "search_us_sec_form_d": {
+    "name": "US SEC Form D",
+    "url": "https://minjuuuun.github.io/us-startup-funding-formd-directory/"
+  }
+};
 const NOTICE = "French SIRENE and US SEC Form D searches are paused. Use only the searches in this catalog.";
 
 const server = new Server(
   {
     name: "global-company-registries-mcp-server",
-    version: "1.0.1",
+    version: "1.0.2",
   },
   {
     capabilities: {
@@ -215,6 +225,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
               storefront: "https://apify.com/kdata-works",
               status: "partial",
               notice: NOTICE,
+              publicReferences: PUBLIC_LINKS,
               requiresEnv: "APIFY_TOKEN for data queries only",
               tools: catalog,
             },
@@ -229,7 +240,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   if (PAUSED.has(name)) {
     return {
       isError: true,
-      content: [{ type: "text", text: `This search is paused. Refresh your tool list or call list_registry_tools.` }],
+      content: [{ type: "text", text: `This search is paused. Public reference for manual lookup (coverage may vary): ${PUBLIC_LINKS[name].url} . Refresh your tool list or call list_registry_tools.` }],
     };
   }
 
