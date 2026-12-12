@@ -86,187 +86,6 @@ const ACTOR_TOOLS = [
     }
   },
   {
-    "name": "search_france_companies",
-    "actor": "kdata-works~france-companies-sirene-scraper",
-    "description": "Search French SIRENE companies by NAF code, location, company size, legal form or status.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "nafCodes": {
-          "title": "NAF codes (rev. 2)",
-          "description": "Activity codes, e.g. 71.11Z (architecture), 41.10A (residential construction), 62.01Z (software). Any of them matches.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "departments": {
-          "title": "Departments",
-          "description": "Two- or three-digit codes, e.g. 75 (Paris), 69 (Rhone), 2A (Corse-du-Sud), 971 (Guadeloupe).",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "regions": {
-          "title": "Regions",
-          "description": "2-digit INSEE codes, e.g. 11 (Ile-de-France), 84 (Auvergne-Rhone-Alpes), 93 (Provence-Alpes-Cote d'Azur).",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "postalCodes": {
-          "title": "Postal codes",
-          "description": "5-digit codes, e.g. 75008.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "keywords": {
-          "title": "Name or address text",
-          "description": "Free text searched in company names and addresses, e.g. architecte.",
-          "type": "string"
-        },
-        "employeeBands": {
-          "title": "Employee bands",
-          "description": "INSEE band codes. 00 = 0 employee at year end, 01 = 1-2, 02 = 3-5, 03 = 6-9, 11 = 10-19, 12 = 20-49, 21 = 50-99, 22 = 100-199, 31 = 200-249, 32 = 250-499, 41 = 500-999, 42 = 1000-1999, 51 = 2000-4999, 52 = 5000-9999, 53 = 10000+, NN = non-employer.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "legalForms": {
-          "title": "Legal form codes",
-          "description": "INSEE category codes, e.g. 5710 (SAS), 5499 (SARL), 5720 (SASU), 5202 (SNC), 9220 (association).",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "categories": {
-          "title": "Company category",
-          "description": "PME (small or medium), ETI (intermediate), GE (large).",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "companyStatus": {
-          "title": "Company status",
-          "description": "active (default), closed, or all.",
-          "type": "string",
-          "default": "active",
-          "enum": [
-            "active",
-            "closed",
-            "all"
-          ]
-        },
-        "includeSoleProprietors": {
-          "title": "Include sole proprietors",
-          "description": "Off by default. Sole proprietors (entrepreneurs individuels) are people, so their names are personal data.",
-          "type": "boolean",
-          "default": false
-        },
-        "includeProspectingOptOuts": {
-          "title": "Include companies that opted out of prospecting",
-          "description": "Off by default. The record is always flagged optedOutOfProspecting, so filter it in your own tool if you use it.",
-          "type": "boolean",
-          "default": false
-        },
-        "maxItems": {
-          "title": "Max companies",
-          "description": "Stop after this many companies (you pay per company).",
-          "type": "integer",
-          "default": 1000,
-          "minimum": 1,
-          "maximum": 1000000
-        }
-      }
-    }
-  },
-  {
-    "name": "search_us_sec_form_d",
-    "actor": "kdata-works~sec-form-d-funding-leads-scraper",
-    "description": "Search US SEC Form D private fundraising filings by date, industry, offering amount or issuer business state.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "lastDays": {
-          "title": "Filed in the last N days",
-          "description": "Form D filings from the last N days up to today. Ignored when 'Filed from' is set. Default 7.",
-          "type": "integer",
-          "minimum": 1
-        },
-        "dateFrom": {
-          "title": "Filed from",
-          "description": "YYYY-MM-DD",
-          "type": "string"
-        },
-        "dateTo": {
-          "title": "Filed to",
-          "description": "YYYY-MM-DD, default today",
-          "type": "string"
-        },
-        "industryGroups": {
-          "title": "Industry group contains",
-          "description": "Matched against the industry group written in the filing (case-insensitive, any of them). Empty = all industries. e.g. Commercial, Residential, Construction, Technology.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "excludeFunds": {
-          "title": "Exclude pooled investment funds",
-          "description": "Hedge funds, VC funds, private equity funds and other pooled investment vehicles. On by default: they are not operating startups.",
-          "type": "boolean",
-          "default": true
-        },
-        "includeAmendments": {
-          "title": "Include amendments (Form D/A)",
-          "description": "Off by default: amendments repeat an earlier filing. On = also return D/A filings, marked isAmendment.",
-          "type": "boolean",
-          "default": false
-        },
-        "minOffering": {
-          "title": "Minimum total offering amount (USD)",
-          "description": "Filings with an indefinite offering amount are excluded when this is set.",
-          "type": "integer",
-          "minimum": 0
-        },
-        "maxOffering": {
-          "title": "Maximum total offering amount (USD)",
-          "type": "integer",
-          "minimum": 0,
-          "description": "Maximum total offering amount (USD)"
-        },
-        "states": {
-          "title": "Issuer business state",
-          "description": "Two-letter codes, e.g. CA, NY, MA. Empty = all states.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "contactEmail": {
-          "title": "Contact e-mail (optional)",
-          "description": "Added to the User-Agent header as SEC's fair-access policy asks. Leave empty to send none.",
-          "type": "string"
-        },
-        "maxItems": {
-          "title": "Max filings",
-          "description": "Stop after this many filings (you pay per filing).",
-          "type": "integer",
-          "default": 1000,
-          "minimum": 1,
-          "maximum": 1000000
-        }
-      }
-    }
-  },
-  {
     "name": "search_us_dissolved_companies",
     "actor": "kdata-works~us-dissolved-companies-llc-scraper",
     "description": "Search Colorado and Connecticut public registers for dissolved companies by date, entity type, name or city.",
@@ -339,13 +158,17 @@ const ACTOR_TOOLS = [
     }
   }
 ];
-
 const TOOL_MAP = new Map(ACTOR_TOOLS.map((t) => [t.name, t]));
+const PAUSED = new Set([
+  "search_france_companies",
+  "search_us_sec_form_d"
+]);
+const NOTICE = "French SIRENE and US SEC Form D searches are paused. Use only the searches in this catalog.";
 
 const server = new Server(
   {
     name: "global-company-registries-mcp-server",
-    version: "1.0.0",
+    version: "1.0.1",
   },
   {
     capabilities: {
@@ -360,7 +183,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       {
         name: "list_registry_tools",
         description:
-          "List the Apify Actors exposed by this server, their store links, and setup instructions.",
+          "Show this release’s available data tools and service status. " + NOTICE,
         inputSchema: { type: "object", properties: {} },
       },
       ...ACTOR_TOOLS.map(({ name, description, inputSchema }) => ({
@@ -390,8 +213,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
             {
               provider: "kdata-works",
               storefront: "https://apify.com/kdata-works",
-              freeTier: "Apify's free plan includes $5/month in platform credits.",
-              requiresEnv: "APIFY_TOKEN (get one free at https://console.apify.com/settings/integrations)",
+              status: "partial",
+              notice: NOTICE,
+              requiresEnv: "APIFY_TOKEN for data queries only",
               tools: catalog,
             },
             null,
@@ -399,6 +223,13 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
           ),
         },
       ],
+    };
+  }
+
+  if (PAUSED.has(name)) {
+    return {
+      isError: true,
+      content: [{ type: "text", text: `This search is paused. Refresh your tool list or call list_registry_tools.` }],
     };
   }
 
@@ -419,7 +250,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
           type: "text",
           text:
             `Missing APIFY_TOKEN environment variable.\n` +
-            `1. Get a free API token ($5/mo free credit) at https://console.apify.com/settings/integrations\n` +
+            `1. Get an Apify API token at https://console.apify.com/settings/integrations\n` +
             `2. Set APIFY_TOKEN in your MCP client config.\n` +
             `Actor page: https://apify.com/${def.actor.replace("~", "/")}`,
         },

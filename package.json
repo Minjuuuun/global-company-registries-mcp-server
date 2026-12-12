@@ -1,7 +1,7 @@
 {
   "name": "global-company-registries-mcp-server",
-  "version": "1.0.0",
-  "description": "MCP server for UK Companies House and French SIRENE records, SEC Form D filings, and dissolved US companies via Apify.",
+  "version": "1.0.1",
+  "description": "Search UK Companies House and public records of dissolved companies in Colorado and Connecticut.",
   "type": "module",
   "main": "index.js",
   "bin": {
@@ -9,7 +9,8 @@
   },
   "scripts": {
     "start": "node index.js",
-    "test": "node test_smoke.js"
+    "test": "node test_smoke.js",
+    "test:public": "node test_smoke.js --verify-public"
   },
   "keywords": [
     "mcp",
@@ -18,9 +19,6 @@
     "apify",
     "company-registry",
     "companies-house",
-    "sirene",
-    "sec",
-    "form-d",
     "claude",
     "cursor"
   ],
